@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#071b17">
+<title>Jhenifer — 18 vueltas al sol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{--night:#071b17;--night2:#0c2922;--cream:#f7f0df;--gold:#e8c27b;--gold2:#b88a45;--rose:#e9a5a7;--mint:#a8c9b5;--muted:#b8c8bd;--line:rgba(232,194,123,.22);--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--script:"Parisienne",cursive}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--night);color:var(--cream);font-family:var(--sans);overflow-x:hidden}button{font:inherit}a{color:inherit;text-decoration:none}img,video{max-width:100%;display:block}::selection{background:var(--gold);color:var(--night)}
+.noise{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:100;background:transparent}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold),var(--mint))}
+.intro{position:fixed;inset:0;z-index:120;background:radial-gradient(ellipse at 50% 40%,#174337 0,#071b17 66%);display:grid;place-items:center;padding:24px;transition:opacity 1s,visibility 1s}.intro.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-inner{text-align:center;max-width:760px;position:relative}.intro-kicker{font-size:.68rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:700}.intro-number{font:clamp(9rem,35vw,21rem)/.82 var(--serif);letter-spacing:-.09em;color:transparent;background:linear-gradient(135deg,#fff3ce 5%,#d9ad61 35%,#fff0c5 52%,#9b7135 80%);background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 15px 50px #0008);margin:30px 0 5px;animation:numberGlow 4s ease-in-out infinite alternate}.intro-name{font:clamp(3.4rem,11vw,7rem)/1.1 var(--script);color:var(--cream);margin:0}.intro-sub{color:var(--muted);letter-spacing:.16em;text-transform:uppercase;font-size:.7rem;margin:24px 0 32px}.gold-btn{border:1px solid var(--gold);color:var(--night);background:linear-gradient(120deg,#f5dfaa,#c99b53);border-radius:100px;padding:16px 27px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.7rem;cursor:pointer;box-shadow:0 12px 35px #0005;transition:.3s}.gold-btn:hover{transform:translateY(-4px);box-shadow:0 18px 45px #0008}.intro-star{position:absolute;color:var(--gold);animation:twinkle 2s infinite alternate}.intro-star.s1{top:10%;left:5%}.intro-star.s2{right:4%;bottom:18%;animation-delay:.8s}.intro-star.s3{right:13%;top:14%;animation-delay:1.2s}
+@keyframes numberGlow{to{filter:drop-shadow(0 15px 70px #e8c27b55);transform:scale(1.025)}}@keyframes twinkle{to{opacity:.25;transform:scale(.65) rotate(40deg)}}
+.site{opacity:0;transition:opacity 1.2s}.site.ready{opacity:1}
+.nav{position:absolute;z-index:20;top:0;left:0;width:100%;padding:25px clamp(20px,6vw,90px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}.brand{font:1.15rem var(--serif);letter-spacing:.12em}.brand small{display:block;font: .55rem var(--sans);letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-top:4px}.navlinks{display:flex;gap:27px;font-size:.68rem;text-transform:uppercase;letter-spacing:.15em;color:#e8e0d0}.navlinks a{transition:color .25s}.navlinks a:hover{color:var(--gold)}.menu{display:none;background:none;border:1px solid var(--line);color:var(--cream);padding:9px 12px;border-radius:30px}
+.hero{min-height:100svh;position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:135px clamp(24px,8vw,130px) 85px;overflow:hidden;background:radial-gradient(ellipse at 20% 50%,#174135 0,transparent 48%),linear-gradient(120deg,#071b17,#0b211c)}.hero::after{content:"";position:absolute;width:650px;height:650px;border:1px solid #e8c27b28;border-radius:50%;right:-210px;top:12%;box-shadow:0 0 0 35px #e8c27b08,0 0 0 90px #e8c27b05;pointer-events:none}.hero-copy{position:relative;z-index:2;max-width:650px}.eyebrow{color:var(--gold);letter-spacing:.35em;text-transform:uppercase;font-size:.68rem;font-weight:700}.hero h1{font:clamp(4.5rem,10vw,9.5rem)/.91 var(--serif);letter-spacing:-.065em;margin:24px 0 22px}.hero h1 em{font-weight:500;color:var(--gold);display:block}.hero-text{font:italic clamp(1.1rem,2vw,1.45rem)/1.7 var(--serif);color:#d8dfd5;max-width:440px}.hero-meta{display:flex;align-items:center;gap:17px;margin-top:40px;color:var(--muted);font-size:.68rem;letter-spacing:.17em;text-transform:uppercase}.hero-meta i{width:35px;height:1px;background:var(--gold)}.hero-photo{position:relative;z-index:1;justify-self:end;width:min(37vw,460px);height:min(67vh,650px);min-height:430px;transform:rotate(2deg);padding:12px;border:1px solid #e8c27b77;background:#102c24;box-shadow:0 35px 90px #0009}.hero-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.83)}.photo-stamp{position:absolute;left:-48px;bottom:38px;width:130px;height:130px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;text-align:center;font:1.2rem/1.2 var(--serif);transform:rotate(-12deg);box-shadow:0 12px 35px #0007}.photo-stamp b{font-size:2.1rem;display:block}.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:#aabbb0}.scroll-cue:after{content:"";display:block;width:1px;height:35px;background:var(--gold);margin:12px auto 0;animation:drop 1.6s infinite}@keyframes drop{50%{transform:scaleY(.5);transform-origin:top;opacity:.4}}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:#0d2821;padding:17px 0;color:var(--gold);font:1rem var(--serif);letter-spacing:.2em;white-space:nowrap}.marquee span{display:inline-block;min-width:200%;animation:marquee 28s linear infinite}.marquee b{font-weight:500;margin:0 32px}@keyframes marquee{to{transform:translateX(-50%)}}
+.section{padding:clamp(80px,11vw,150px) clamp(22px,8vw,130px);position:relative}.section-head{display:grid;grid-template-columns:.5fr 1.5fr;gap:30px;align-items:start;margin-bottom:55px}.section-no{font-size:.7rem;color:var(--gold);letter-spacing:.25em}.section-title{font:clamp(2.8rem,6vw,5.6rem)/1.04 var(--serif);letter-spacing:-.04em;margin:0}.section-title em{color:var(--gold);font-weight:500}.section-intro{color:var(--muted);max-width:430px;line-height:1.8;margin-top:22px;font-size:.95rem}
+.letter-section{background:linear-gradient(180deg,#0b241e,#102e25)}.letter-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw;align-items:center}.letter-aside{position:sticky;top:110px}.letter-aside .script{font:clamp(3rem,6vw,5.5rem)/1 var(--script);color:var(--rose);margin:20px 0}.letter-aside p{max-width:300px;color:var(--muted);font-size:.85rem;line-height:1.8}.envelope-wrap{perspective:1200px;max-width:680px;margin:auto;width:100%}.envelope{position:relative;min-height:470px;border:1px solid #e8c27b66;background:linear-gradient(145deg,#e5c68d,#b58b50);box-shadow:0 30px 80px #0007;overflow:hidden}.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 49.8%,#9e773e 50%,transparent 50.5%),linear-gradient(225deg,transparent 49.8%,#f6dfae 50%,transparent 50.5%);opacity:.6}.envelope-flap{position:absolute;z-index:3;inset:0 0 auto;height:55%;background:linear-gradient(160deg,#f0d7a5,#c39b5e);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 7px 5px #0003)}.seal{position:absolute;z-index:4;top:44%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#8b3447;color:#f8dca4;display:grid;place-items:center;font:2rem var(--script);box-shadow:0 5px 18px #0005;transition:opacity .4s}.letter-paper{position:absolute;z-index:2;inset:20px 7%;background:#f8f1df;color:#26352c;padding:35px clamp(22px,5vw,55px);overflow:auto;max-height:430px;transform:translateY(55%);opacity:0;transition:transform 1s .45s,opacity .7s .45s;box-shadow:0 5px 25px #0003}.envelope.open .envelope-flap{transform:rotateX(180deg);z-index:1}.envelope.open .seal{opacity:0}.envelope.open .letter-paper{transform:translateY(0);opacity:1}.letter-paper h3{font:2.3rem var(--script);color:#a34e58;margin:0 0 18px}.letter-paper p{font:1.15rem/1.75 var(--serif);margin:0 0 16px}.letter-paper .sign{text-align:right;color:#a34e58;font:1.8rem var(--script);margin-top:24px}.letter-controls{text-align:center;margin-top:25px}.letter-controls .gold-btn{background:transparent;color:var(--gold);box-shadow:none}
+.memories{background:#071b17}.memory-intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:35px}.memory-intro p{max-width:350px;color:var(--muted);font-size:.85rem}.memory-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:75px;gap:17px}.memory{position:relative;overflow:hidden;background:#122a22;border:1px solid #e8c27b35;cursor:pointer}.memory img{width:100%;height:100%;object-fit:cover;transition:transform .8s,filter .8s;filter:saturate(.78)}.memory:hover img{transform:scale(1.07);filter:saturate(1.1)}.memory:after{content:attr(data-caption);position:absolute;left:0;right:0;bottom:0;padding:35px 15px 13px;background:linear-gradient(transparent,#061611d9);font:1.1rem var(--serif);color:#fff}.m1{grid-column:span 5;grid-row:span 5}.m2{grid-column:span 3;grid-row:span 3}.m3{grid-column:span 4;grid-row:span 4}.m4{grid-column:span 3;grid-row:span 3}.m5{grid-column:span 4;grid-row:span 4}.m6{grid-column:span 5;grid-row:span 3}.m7{grid-column:span 4;grid-row:span 3}.m8{grid-column:span 4;grid-row:span 3}
+.film{background:#102d24}.film-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.film-card{position:relative;border:1px solid var(--line);padding:10px;background:#0a201a}.film-card video{width:100%;height:clamp(220px,35vw,430px);object-fit:contain;background:#030b09}.film-caption{display:flex;justify-content:space-between;gap:15px;padding:14px 5px 5px;color:var(--muted);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}.film-caption span:last-child{color:var(--gold)}
+.reasons{background:linear-gradient(145deg,#0c2820,#071b17)}.reason-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.reason{padding:35px 22px;min-height:240px;border-right:1px solid var(--line);transition:background .4s}.reason:last-child{border:0}.reason:hover{background:#ffffff08}.reason .icon{font-size:2rem;color:var(--gold)}.reason h3{font:1.35rem var(--serif);margin:20px 0 10px}.reason p{color:var(--muted);font-size:.82rem;line-height:1.7}
+.wish{background:radial-gradient(ellipse at 50% 50%,#194438,#071b17 68%);text-align:center;padding-block:120px}.wish .section-title{max-width:800px;margin:0 auto 20px}.wish p{color:var(--muted);margin:0 auto 35px;max-width:470px}.wish-result{min-height:45px;margin-top:25px!important;color:var(--gold)!important;font:1.7rem var(--script)}.wish-orb{width:125px;height:125px;margin:0 auto 35px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-size:3rem;box-shadow:0 0 0 12px #e8c27b0b,0 0 65px #e8c27b22;animation:orb 3s ease-in-out infinite alternate}@keyframes orb{to{box-shadow:0 0 0 25px #e8c27b08,0 0 90px #e8c27b44;transform:scale(1.04)}}
+.footer{padding:50px 24px 35px;text-align:center;border-top:1px solid var(--line);color:var(--muted)}.footer .signature{font:2.7rem var(--script);color:var(--gold);margin-bottom:8px}.footer small{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase}
+.float-tools{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;flex-direction:column;gap:10px}.tool{width:47px;height:47px;border:1px solid var(--line);border-radius:50%;background:#0b261fdd;color:var(--gold);backdrop-filter:blur(12px);cursor:pointer;font-size:1.05rem}.to-top{opacity:0;pointer-events:none;transition:.3s}.to-top.show{opacity:1;pointer-events:auto}
+.lightbox{position:fixed;inset:0;z-index:110;background:#020907f2;display:none;align-items:center;justify-content:center;padding:25px}.lightbox.open{display:flex}.lightbox img{max-width:min(92vw,1100px);max-height:88vh;object-fit:contain;box-shadow:0 20px 80px #000}.close-lightbox{position:absolute;top:20px;right:22px;border:1px solid var(--line);background:#102d24;color:var(--gold);width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+#confetti{position:fixed;inset:0;z-index:105;pointer-events:none}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .9s,transform .9s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:850px){.nav{padding:18px 22px}.navlinks{display:none}.menu{display:block}.hero{grid-template-columns:1fr;padding:140px 26px 85px;min-height:auto}.hero-copy{padding:35px 0 25px}.hero-photo{justify-self:center;width:min(76vw,430px);height:470px;min-height:0;margin:20px auto 25px}.hero-photo .photo-stamp{left:-25px;width:105px;height:105px}.section-head{grid-template-columns:1fr;gap:15px}.letter-layout{grid-template-columns:1fr;gap:35px}.letter-aside{position:static}.letter-aside p{max-width:500px}.reason-grid{grid-template-columns:1fr 1fr}.reason:nth-child(2){border-right:0}.reason:nth-child(-n+2){border-bottom:1px solid var(--line)}.memory-grid{grid-auto-rows:58px;gap:10px}.m1{grid-column:span 7}.m2{grid-column:span 5}.m3{grid-column:span 5}.m4{grid-column:span 7}.m5{grid-column:span 6}.m6{grid-column:span 6}.m7{grid-column:span 6}.m8{grid-column:span 6}}
+@media(max-width:560px){.hero h1{font-size:clamp(4.5rem,19vw,7rem)}.hero-photo{width:82vw;height:420px}.section{padding:80px 22px}.memory-grid{grid-auto-rows:44px;gap:8px}.memory:after{font-size:.85rem;padding:25px 8px 8px}.film-grid{grid-template-columns:1fr}.film-card video{height:300px}.reason-grid{grid-template-columns:1fr 1fr}.reason{padding:23px 15px;min-height:210px}.reason h3{font-size:1.1rem}.reason p{font-size:.75rem}.envelope{min-height:560px}.letter-paper{inset:18px 5%;padding:25px 18px;max-height:520px}.letter-paper p{font-size:1rem}.memory-intro{display:block}.intro-number{font-size:42vw}.intro-sub{line-height:1.8}.brand{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="noise"></div><div class="progress"><span id="progress"></span></div><canvas id="confetti"></canvas>
+
+<div class="intro" id="intro">
+  <div class="intro-inner">
+    <span class="intro-star s1">✦</span><span class="intro-star s2">✧</span><span class="intro-star s3">✦</span>
+    <div class="intro-kicker">Una sorpresa hecha con cariño</div>
+    <div class="intro-number">18</div>
+    <h1 class="intro-name">Jhenifer</h1>
+    <p class="intro-sub">18 vueltas al sol · 13 de diciembre</p>
+    <button class="gold-btn" id="enter">Abrir tu regalo <span>✦</span></button>
+  </div>
+</div>
+
+<div class="site" id="site">
+<header class="nav">
+  <a class="brand" href="#inicio">JHENIFER<small>18 · una historia bonita</small></a>
+  <nav class="navlinks"><a href="#carta">La carta</a><a href="#recuerdos">Recuerdos</a><a href="#videos">Momentos</a><a href="#deseo">Tu deseo</a></nav>
+  <button class="menu" id="menu">Explorar ☰</button>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-copy">
+    <div class="eyebrow">13 · Diciembre · Un día para celebrar</div>
+    <h1>Dieciocho<br><em>y todo por vivir.</em></h1>
+    <p class="hero-text">Hay personas que llegan a tu vida y hacen que los días tengan más historias, más risas y más sentido. Hoy celebramos a una de ellas.</p>
+    <div class="hero-meta"><i></i><span>Para Jhenifer, con mucho cariño</span></div>
+  </div>
+  <div class="hero-photo">
+    <img src="media/foto-08.jpg" alt="Un atardecer para recordar">
+    <div class="photo-stamp"><span><b>18</b>años<br>de magia</span></div>
+  </div>
+  <div class="scroll-cue">Desliza para descubrir</div>
+</section>
+
+<div class="marquee"><span><b>✦</b> FELIZ CUMPLEAÑOS, NEGRA <b>✦</b> 18 VUELTAS AL SOL <b>✦</b> QUE VENGAN MUCHAS HISTORIAS BONITAS <b>✦</b> FELIZ CUMPLEAÑOS, NEGRA <b>✦</b> 18 VUELTAS AL SOL <b>✦</b> QUE VENGAN MUCHAS HISTORIAS BONITAS <b>✦</b></span></div>
+
+<section class="section letter-section" id="carta">
+  <div class="section-head">
+    <div class="section-no">01 / UNAS PALABRAS</div>
+    <div><h2 class="section-title">Hay cosas que<br><em>merecen una carta.</em></h2><p class="section-intro">No todo lo importante se puede resumir en un mensaje. Por eso, aquí tienes algo escrito especialmente para ti.</p></div>
+  </div>
+  <div class="letter-layout">
+    <div class="letter-aside"><div class="eyebrow">Con cariño,</div><div class="script">Para ti, negra.</div><p>Un pequeño detalle para recordarte lo especial que eres y lo mucho que valoro tenerte en mi vida.</p></div>
+    <div>
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div><div class="seal">A</div>
+          <article class="letter-paper">
+            <h3>Para ti, negra 💚</h3>
+            <p>Negra ya son 18 añitos los q estas cumpliendo alfin eres legal mrd, vamos por unas chelas jajajjaja, mentirís yo ya cambie xD, ya ahora si a lo serio.</p>
+            <p>Jenny si tengo q agradecer a una persona por aver Estado para mi en todo momento es a ti.</p>
+            <p>Eres la mejor y única mejor amiga q e tenido no hay nadie igual q tu amistad en este mundo, aunq si eres bien Mongolia pero son los más mínimos detalles jejejeje.</p>
+            <p>Realmente gracias por estar ahí para mi en los momentos difíciles, cuando ya no daba y pensaba en dejarlo todo ahí estabas tu.</p>
+            <p>Valoro mucho nuestra amistad, tu eres más q una amistad eres como parte de mi familia,yo tecconsidero como mi hermana, las más pendeja pero la q más me entiende.</p>
+            <p>Dejame decirte q eres una de las personas más increíbles q ay en este mundo y te aprecio demaciado y si crees q me olvide tu cumpleaños pues no lo hice jajajaja.</p>
+            <p>Solo quise sorprenderte con este detalle se q no es la gran cosa pero creeme q lo hice con mucho amor para ti.</p>
+            <p>Espero q estés donde estés ahora lo pases de lo mejor con tus seres queridos y q Dios te de muchos años más de vida un fuerte abrazo a la distancia.</p>
+            <p class="sign">Te quiere tu amigo churuuuuu 💚</p>
+          </article>
+        </div>
+      </div>
+      <div class="letter-controls"><button class="gold-btn" id="openLetter">Abrir la carta ✦</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section memories" id="recuerdos">
+  <div class="section-head">
+    <div class="section-no">02 / NUESTROS RECUERDOS</div>
+    <div><h2 class="section-title">Pequeños instantes,<br><em>grandes recuerdos.</em></h2><p class="section-intro">Cada foto guarda un momento. Algunos son espontáneos, otros dan risa… pero todos tienen algo en común: son parte de nuestra historia.</p></div>
+  </div>
+  <div class="memory-grid">
+    <figure class="memory m1" data-caption="Una noche para recordar"><img src="media/foto-01.jpg" alt="Cena entre lucecitas"></figure>
+    <figure class="memory m2" data-caption="El bigote más elegante"><img src="media/foto-02.jpg" alt="Un recuerdo divertido"></figure>
+    <figure class="memory m3" data-caption="Guiño y paz"><img src="media/foto-03.jpg" alt="Guiño y paz"></figure>
+    <figure class="memory m4" data-caption="Con esparadrapo y todo"><img src="media/foto-04.jpg" alt="Un momento gracioso"></figure>
+    <figure class="memory m5" data-caption="Un día cualquiera"><img src="media/foto-05.jpg" alt="Un recuerdo en el pasto"></figure>
+    <figure class="memory m6" data-caption="Selfie en el espejo"><img src="media/foto-06.jpg" alt="Selfie en el espejo"></figure>
+    <figure class="memory m7" data-caption="Pico de pato con filtro"><img src="media/foto-07.jpg" alt="Foto con filtro"></figure>
+    <figure class="memory m8" data-caption="Y un atardecer de película"><img src="media/foto-08.jpg" alt="Atardecer"></figure>
+  </div>
+</section>
+
+<section class="section film" id="videos">
+  <div class="section-head">
+    <div class="section-no">03 / EN MOVIMIENTO</div>
+    <div><h2 class="section-title">Hay recuerdos que<br><em>merecen volver a vivir.</em></h2><p class="section-intro">Dale play. Porque las fotos guardan instantes, pero los videos nos devuelven un poquito a ellos.</p></div>
+  </div>
+  <div class="film-grid">
+    <div class="film-card"><video controls playsinline preload="metadata" poster="media/poster-01.jpg" src="media/video-01.mp4"></video><div class="film-caption"><span>Recuerdo 01</span><span>Play · pausa · repetir</span></div></div>
+    <div class="film-card"><video controls playsinline preload="metadata" poster="media/poster-02.jpg" src="media/video-02.mp4"></video><div class="film-caption"><span>Recuerdo 02</span><span>Play · pausa · repetir</span></div></div>
+    <div class="film-card"><video controls playsinline preload="metadata" poster="media/poster-03.jpg" src="media/video-03.mp4"></video><div class="film-caption"><span>Recuerdo 03</span><span>Play · pausa · repetir</span></div></div>
+    <div class="film-card"><video controls playsinline preload="metadata" poster="media/poster-04.jpg" src="media/video-04.mp4"></video><div class="film-caption"><span>Recuerdo 04</span><span>Play · pausa · repetir</span></div></div>
+  </div>
+</section>
+
+<section class="section reasons">
+  <div class="section-head">
+    <div class="section-no">04 / POR QUÉ TÚ</div>
+    <div><h2 class="section-title">Hay mil motivos<br><em>para celebrarte.</em></h2><p class="section-intro">Y aunque cuatro no alcancen para describirlo todo, aquí van algunos que hacen que tu amistad sea tan valiosa.</p></div>
+  </div>
+  <div class="reason-grid">
+    <article class="reason"><div class="icon">✧</div><h3>Las risas</h3><p>Contigo hasta lo más aburrido termina convirtiéndose en una historia que contar.</p></article>
+    <article class="reason"><div class="icon">♡</div><h3>Tu compañía</h3><p>Has estado en momentos importantes y eso es algo que nunca voy a dejar de valorar.</p></article>
+    <article class="reason"><div class="icon">✦</div><h3>Tu forma de ser</h3><p>Eres auténtica, única y tienes esa manera tuya de hacerte inolvidable.</p></article>
+    <article class="reason"><div class="icon">∞</div><h3>Esta amistad</h3><p>Más que una amistad, eres familia. Y espero que nos queden muchísimas aventuras.</p></article>
+  </div>
+</section>
+
+<section class="section wish" id="deseo">
+  <div class="wish-orb">✧</div>
+  <div class="eyebrow">Un deseo para tus 18</div>
+  <h2 class="section-title">Cierra los ojos.<br><em>Pide algo bonito.</em></h2>
+  <p>Que este nuevo capítulo venga lleno de personas que te quieran bien, sueños que se cumplan y motivos para sonreír.</p>
+  <button class="gold-btn" id="wishBtn">Pedir mi deseo ✦</button>
+  <p class="wish-result" id="wishResult" aria-live="polite"></p>
+</section>
+
+<footer class="footer"><div class="signature">Con cariño, André.</div><small>Un regalo hecho especialmente para Jhenifer · 13.12</small></footer>
+</div>
+
+<div class="float-tools"><button class="tool" id="musicBtn" title="Música" aria-label="Activar música">♫</button><button class="tool to-top" id="topBtn" title="Volver arriba" aria-label="Volver arriba">↑</button></div>
+<audio id="music" src="media/musica.mp3" loop preload="auto"></audio>
+<div class="lightbox" id="lightbox"><button class="close-lightbox" id="closeLightbox" aria-label="Cerrar">×</button><img src="" alt="Recuerdo ampliado"></div>
+
+<script>
+(() => {
+ const $ = s => document.querySelector(s);
+ const intro = $('#intro'), site = $('#site'), music = $('#music');
+ const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let musicOn = false;
+ $('#enter').addEventListener('click', () => {
+   intro.classList.add('hide'); site.classList.add('ready');
+   if (!prefersReduced) confetti(150);
+   music.volume = .55; music.play().then(()=>{musicOn=true;$('#musicBtn').textContent='♫'}).catch(()=>{});
+   setTimeout(()=>intro.remove(),1300);
+ });
+ $('#musicBtn').addEventListener('click',()=>{
+   if(music.paused){music.play().then(()=>{musicOn=true;$('#musicBtn').textContent='♫'}).catch(()=>{});}
+   else{music.pause();musicOn=false;$('#musicBtn').textContent='♪';}
+ });
+ // Pausa la música mientras se reproduce un video y la reanuda al terminar.
+ let resumeAfterVideo = false;
+ document.addEventListener('play',e=>{
+   if(e.target.tagName==='VIDEO'&&!music.paused){resumeAfterVideo=true;music.pause();}
+ },true);
+ const resume= e=>{if(e.target.tagName==='VIDEO'&&resumeAfterVideo&&musicOn){resumeAfterVideo=false;music.play().catch(()=>{});}};
+ document.addEventListener('pause',resume,true);document.addEventListener('ended',resume,true);
+
+ const envelope=$('#envelope'), openLetter=$('#openLetter');
+ openLetter.addEventListener('click',()=>{
+   const opened=envelope.classList.toggle('open');
+   openLetter.textContent=opened?'Cerrar la carta':'Abrir la carta ✦';
+   if(opened&&!prefersReduced)confetti(45);
+ });
+ $('#wishBtn').addEventListener('click',()=>{
+   $('#wishResult').textContent='Que la vida te sorprenda bonito. Feliz 18, Jhenifer. ✨';
+   if(!prefersReduced)confetti(120);
+ });
+ // Galería con ampliación de las fotos originales.
+ const lightbox=$('#lightbox'), lightImg=lightbox.querySelector('img');
+ document.querySelectorAll('.memory img').forEach(img=>img.addEventListener('click',()=>{
+   lightImg.src=img.src;lightImg.alt=img.alt;lightbox.classList.add('open');
+ }));
+ function closeBox(){lightbox.classList.remove('open');lightImg.src='';}
+ $('#closeLightbox').addEventListener('click',closeBox);
+ lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeBox();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBox();});
+ // Navegación móvil
+ $('#menu').addEventListener('click',()=>{
+   const target=$('#carta');target.scrollIntoView({behavior:'smooth'});
+ });
+ // Scroll progress, botón arriba y reveals.
+ const topBtn=$('#topBtn');
+ addEventListener('scroll',()=>{
+   const max=document.documentElement.scrollHeight-innerHeight;
+   $('#progress').style.width=(max>0?scrollY/max*100:0)+'%';
+   topBtn.classList.toggle('show',scrollY>500);
+ },{passive:true});
+ topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+ }),{threshold:.12});
+ document.querySelectorAll('.section-head,.letter-layout,.memory,.film-card,.reason,.wish-orb').forEach(el=>{
+   el.classList.add('reveal');observer.observe(el);
+ });
+ // Confeti en canvas, sin dependencias externas.
+ const canvas=$('#confetti'),ctx=canvas.getContext('2d');let bits=[],running=false;
+ function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+ resize();addEventListener('resize',resize);
+ function confetti(count){
+   const colors=['#e8c27b','#e9a5a7','#a8c9b5','#f7f0df','#d4a6df'];
+   for(let i=0;i<count;i++)bits.push({x:innerWidth*.5,y:innerHeight*.25,vx:(Math.random()-.5)*12,vy:-Math.random()*11-2,size:3+Math.random()*6,rot:Math.random()*6,vr:(Math.random()-.5)*.2,color:colors[i%colors.length],life:120+Math.random()*70});
+   if(!running){running=true;requestAnimationFrame(draw);}
+ }
+ function draw(){
+   ctx.clearRect(0,0,innerWidth,innerHeight);
+   bits=bits.filter(b=>b.life-->0&&b.y<innerHeight+30);
+   bits.forEach(b=>{b.vy+=.16;b.x+=b.vx;b.y+=b.vy;b.vx*=.992;b.rot+=b.vr;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);ctx.fillStyle=b.color;ctx.fillRect(-b.size/2,-b.size/3,b.size,b.size*.65);ctx.restore();});
+   if(bits.length)requestAnimationFrame(draw);else running=false;
+ }
+})();
+</script>
+</body>
+</html>
